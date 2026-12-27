@@ -44,5 +44,33 @@
     "household": "Household",
     "search": "Search",
     "logout": "Sign out"
+  },
+  "notes": {
+    "title": "Notes",
+    "empty": "No notebooks on this shelf yet.",
+    "createNotebook": "New notebook",
+    "notebookTitle": "Notebook title",
+    "renameNotebook": "Rename notebook",
+    "deleteNotebook": "Delete notebook",
+    "confirmDeleteNotebook": "Delete this notebook and its notes?",
+    "openNotebook": "Open notebook",
+    "visibility": "Visibility",
+    "back": "Back to shelf",
+    "emptyNotes": "This notebook has no notes yet.",
+    "createNote": "New note",
+    "noteTitle": "Note title",
+    "untitled": "Untitled",
+    "deleteNote": "Delete note",
+    "confirmDeleteNote": "Delete this note?",
+    "save": "Save",
+    "saved": "Saved",
+    "bold": "Bold",
+    "italic": "Italic",
+    "heading": "Heading",
+    "bulletList": "Bullet list",
+    "orderedList": "Numbered list",
+    "undo": "Undo",
+    "redo": "Redo",
+    "editor": "Note text"
   }
 }

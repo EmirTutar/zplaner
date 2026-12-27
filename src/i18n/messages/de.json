@@ -44,5 +44,33 @@
     "household": "Haushalt",
     "search": "Suche",
     "logout": "Abmelden"
+  },
+  "notes": {
+    "title": "Notizen",
+    "empty": "Auf diesem Regal stehen noch keine Notizbücher.",
+    "createNotebook": "Neues Notizbuch",
+    "notebookTitle": "Titel des Notizbuchs",
+    "renameNotebook": "Notizbuch umbenennen",
+    "deleteNotebook": "Notizbuch löschen",
+    "confirmDeleteNotebook": "Dieses Notizbuch und seine Notizen löschen?",
+    "openNotebook": "Notizbuch öffnen",
+    "visibility": "Sichtbarkeit",
+    "back": "Zurück zum Regal",
+    "emptyNotes": "Dieses Notizbuch hat noch keine Notizen.",
+    "createNote": "Neue Notiz",
+    "noteTitle": "Titel der Notiz",
+    "untitled": "Ohne Titel",
+    "deleteNote": "Notiz löschen",
+    "confirmDeleteNote": "Diese Notiz löschen?",
+    "save": "Speichern",
+    "saved": "Gespeichert",
+    "bold": "Fett",
+    "italic": "Kursiv",
+    "heading": "Überschrift",
+    "bulletList": "Aufzählung",
+    "orderedList": "Nummerierte Liste",
+    "undo": "Rückgängig",
+    "redo": "Wiederholen",
+    "editor": "Notiztext"
   }
 }

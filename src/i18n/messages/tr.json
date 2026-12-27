@@ -44,5 +44,33 @@
     "household": "Hane",
     "search": "Ara",
     "logout": "Çıkış"
+  },
+  "notes": {
+    "title": "Notlar",
+    "empty": "Bu rafta henüz defter yok.",
+    "createNotebook": "Yeni defter",
+    "notebookTitle": "Defter başlığı",
+    "renameNotebook": "Defteri yeniden adlandır",
+    "deleteNotebook": "Defteri sil",
+    "confirmDeleteNotebook": "Bu defter ve notları silinsin mi?",
+    "openNotebook": "Defteri aç",
+    "visibility": "Görünürlük",
+    "back": "Rafa dön",
+    "emptyNotes": "Bu defterde henüz not yok.",
+    "createNote": "Yeni not",
+    "noteTitle": "Not başlığı",
+    "untitled": "Başlıksız",
+    "deleteNote": "Notu sil",
+    "confirmDeleteNote": "Bu not silinsin mi?",
+    "save": "Kaydet",
+    "saved": "Kaydedildi",
+    "bold": "Kalın",
+    "italic": "İtalik",
+    "heading": "Başlık",
+    "bulletList": "Madde listesi",
+    "orderedList": "Numaralı liste",
+    "undo": "Geri al",
+    "redo": "Yinele",
+    "editor": "Not metni"
   }
 }
