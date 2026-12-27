@@ -1,9 +1,37 @@
 @import "tailwindcss";
 
 :root {
-  --background: #e7eef4;
+  --background: #ffe8f2;
   --foreground: #16191d;
-  --accent: #0f6e62;
+  --ink: #16191d;
+  --muted: #3c4450;
+  --accent: #c42b6a;
+  --on-accent: #ffffff;
+  --field: rgb(255 252 248 / 0.86);
+  --line: rgb(48 32 44 / 0.18);
+  --paper: #fff8ee;
+  --paper-ink: #241c16;
+  --danger: #9f2d2d;
+  --ease: cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+html[data-theme="dark"] {
+  --background: #161022;
+  --foreground: #f4f7f8;
+  --ink: #f4f7f8;
+  --muted: #d5dbe4;
+  --accent: #ff8fb3;
+  --on-accent: #2a1020;
+  --field: rgb(18 14 28 / 0.82);
+  --line: rgb(255 255 255 / 0.22);
+  --paper: #2a2430;
+  --paper-ink: #f7f1e8;
+  --danger: #ffb4b4;
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
 }
 
 @theme inline {
@@ -11,6 +39,7 @@
   --color-foreground: var(--foreground);
   --color-accent: var(--accent);
   --font-sans: var(--font-manrope);
+  --font-display: var(--font-fraunces);
 }
 
 html,
@@ -21,6 +50,96 @@ body {
 body {
   margin: 0;
   background: var(--background);
-  color: var(--foreground);
+  color: var(--ink);
   font-family: var(--font-manrope), "Segoe UI", sans-serif;
+  transition:
+    background-color 0.28s var(--ease),
+    color 0.28s var(--ease);
+}
+
+h1,
+h2 {
+  font-family: var(--font-fraunces), "Palatino Linotype", serif;
+  font-weight: 560;
+}
+
+a,
+button,
+input,
+select,
+textarea {
+  transition:
+    background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease),
+    opacity 0.2s var(--ease);
+}
+
+input:not([type="hidden"]):not([type="radio"]):not([type="checkbox"]):not([type="file"]):not([type="submit"]):not([type="button"]),
+select,
+textarea {
+  color: var(--ink);
+  background: var(--field);
+  border: 1px solid var(--line);
+}
+
+html[data-theme="light"] input:not([type="hidden"]):not([type="radio"]):not([type="checkbox"]):not([type="file"]),
+html[data-theme="light"] select,
+html[data-theme="light"] textarea {
+  color: #16191d;
+  background: rgb(255 252 248 / 0.96);
+}
+
+html[data-theme="dark"] input:not([type="hidden"]):not([type="radio"]):not([type="checkbox"]):not([type="file"]),
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+  color: #f4f7f8;
+  background: rgb(12 10 20 / 0.92);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+textarea[class*="bg-transparent"],
+input[class*="bg-transparent"] {
+  background: transparent;
+  border-color: transparent;
+  color: inherit;
+}
+
+a[class*="bg-[var(--accent)]"],
+button[class*="bg-[var(--accent)]"],
+[class*="bg-[var(--accent)]"] {
+  color: var(--on-accent);
+}
+
+.text-red-700,
+.text-red-600 {
+  color: var(--danger);
+}
+
+html[data-theme="dark"] button[class*="bg-white"],
+html[data-theme="dark"] a[class*="bg-white"],
+html[data-theme="dark"] label[class*="bg-white"] {
+  background: var(--field);
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  a,
+  button,
+  input,
+  select,
+  textarea {
+    transition: none;
+  }
+}
+
+html[data-motion="off"] body {
+  transition: none;
 }

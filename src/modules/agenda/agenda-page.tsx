@@ -16,7 +16,7 @@ export default async function AgendaPage() {
   return (
     <div className="space-y-5">
       <section className={`${glass.pane} p-6`}>
-        <h1 className="text-2xl font-semibold">{t("title")}</h1>
+        <h1 className="text-3xl">{t("title")}</h1>
         {books.length === 0 ? (
           <div className="mt-5">
             <EmptyShelf line={t("empty")} createLabel={t("create")} />

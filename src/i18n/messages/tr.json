@@ -12,6 +12,11 @@
     "search": "Ara",
     "settings": "Ayarlar"
   },
+  "motion": {
+    "label": "Hareket",
+    "pause": "Hareketi duraklat",
+    "play": "Hareketi başlat"
+  },
   "landing": {
     "kicker": "Hane planlayıcısı",
     "title": "Günlerin, kitapların ve panoların tek cam rafta.",
@@ -103,7 +108,10 @@
     "orderedList": "Numaralı liste",
     "undo": "Geri al",
     "redo": "Yinele",
-    "editor": "Not metni"
+    "editor": "Not metni",
+    "addImage": "Görsel ekle",
+    "uploadTooLarge": "Dosya 2 MB'den büyük",
+    "uploadFailed": "Görsel yüklenemedi"
   },
   "calendar": {
     "title": "Takvim",
@@ -167,5 +175,46 @@
     "removeItem": "Öğeyi kaldır",
     "done": "Bitti",
     "colorLabel": "Renk"
+  },
+  "dashboard": {
+    "hello": "Merhaba, {name}",
+    "morning": "Günaydın, {name}",
+    "afternoon": "İyi günler, {name}",
+    "evening": "İyi akşamlar, {name}",
+    "night": "İyi geceler, {name}",
+    "lead": "Hane bugün böyle görünüyor.",
+    "today": "Bugün",
+    "noEvents": "Bugün etkinlik yok.",
+    "goals": "Açık hedefler",
+    "noGoals": "Açık hedef yok.",
+    "notes": "Son notlar",
+    "noNotes": "Henüz not yok.",
+    "books": "Ajanda kitapları",
+    "noBooks": "Henüz ajanda kitabı yok."
+  },
+  "searchPage": {
+    "title": "Ara",
+    "placeholder": "Kitap, not, etkinlik ve pano ara",
+    "empty": "Eşleşme yok."
+  },
+  "settingsPage": {
+    "title": "Ayarlar",
+    "language": "Dil",
+    "theme": "Görünüm",
+    "themeSystem": "Sistem",
+    "themeLight": "Açık",
+    "themeDark": "Koyu",
+    "ground": "Zemin",
+    "groundDawn": "Şafak",
+    "groundOcean": "Okyanus",
+    "groundForest": "Orman",
+    "groundLavender": "Lavanta",
+    "groundSunset": "Gün batımı",
+    "groundSand": "Kum",
+    "timezone": "Saat dilimi",
+    "household": "Hane",
+    "householdName": "Hane adı",
+    "rename": "Yeniden adlandır",
+    "createInvite": "Davet bağlantısı oluştur"
   }
 }

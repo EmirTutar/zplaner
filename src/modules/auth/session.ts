@@ -1,18 +1,15 @@
 import "server-only";
 
-import { eq } from "drizzle-orm";
+import { asc, eq } from "drizzle-orm";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { db } from "@/db/client";
 import { memberships, users } from "@/db/schema";
 import { auth } from "@/modules/auth/auth";
+import { allowLocalAuthSkip } from "@/modules/auth/local-dev";
 import { defaultLocale, isLocale, type Locale } from "@/i18n/config";
 
-export async function getCurrentUser() {
-  const session = await auth();
-  const userId = session?.user?.id;
-  if (!userId) {
-    return null;
-  }
+async function loadUser(userId: string) {
   const [user] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
   if (!user) {
     return null;
@@ -27,6 +24,27 @@ export async function getCurrentUser() {
   }
   const locale: Locale = isLocale(user.locale) ? user.locale : defaultLocale;
   return { ...user, locale, householdId: membership.householdId };
+}
+
+async function loadLocalDevUser() {
+  const host = (await headers()).get("host");
+  if (!allowLocalAuthSkip(host)) {
+    return null;
+  }
+  const [user] = await db.select().from(users).orderBy(asc(users.createdAt)).limit(1);
+  if (!user) {
+    return null;
+  }
+  return loadUser(user.id);
+}
+
+export async function getCurrentUser() {
+  const session = await auth();
+  const userId = session?.user?.id;
+  if (userId) {
+    return loadUser(userId);
+  }
+  return loadLocalDevUser();
 }
 
 export async function requireUser() {

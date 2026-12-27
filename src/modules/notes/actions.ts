@@ -132,11 +132,20 @@ export async function createNote(formData: FormData) {
 export async function saveNote(input: {
   noteId: string;
   title: string;
-  docJson: unknown;
+  docJson: string;
 }) {
   const user = await requireUser();
   const parsed = saveNoteSchema.safeParse(input);
-  if (!parsed.success || !isNoteDoc(parsed.data.docJson)) {
+  if (!parsed.success) {
+    throw new Error("Invalid note");
+  }
+  let docJson: unknown;
+  try {
+    docJson = JSON.parse(parsed.data.docJson) as unknown;
+  } catch {
+    throw new Error("Invalid note");
+  }
+  if (!isNoteDoc(docJson)) {
     throw new Error("Invalid note");
   }
   const loaded = await getNoteForEdit(user, parsed.data.noteId);
@@ -147,7 +156,7 @@ export async function saveNote(input: {
     .update(notes)
     .set({
       title: parsed.data.title,
-      docJson: parsed.data.docJson,
+      docJson,
       updatedAt: new Date(),
     })
     .where(eq(notes.id, loaded.note.id));

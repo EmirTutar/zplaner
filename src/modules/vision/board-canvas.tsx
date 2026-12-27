@@ -12,6 +12,7 @@ import {
   Trash2,
 } from "lucide-react";
 import glass from "@/components/glass/glass.module.css";
+import styles from "@/modules/vision/vision.module.css";
 import {
   bringBoardItemForward,
   createBoardItem,
@@ -219,7 +220,7 @@ export function BoardCanvas({
           type="button"
           title={labels.addImage}
           aria-label={labels.addImage}
-          className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white"
+          className={glass.btnPrimary}
           onClick={() => fileInput.current?.click()}
         >
           <ImagePlus size={16} />
@@ -229,7 +230,7 @@ export function BoardCanvas({
           type="button"
           title={labels.addQuote}
           aria-label={labels.addQuote}
-          className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/40 px-4 py-2 text-sm"
+          className={glass.btnGlass}
           onClick={() => void addKind("quote", { text: labels.quoteDefault })}
         >
           <Quote size={16} />
@@ -239,13 +240,13 @@ export function BoardCanvas({
           type="button"
           title={labels.addGoal}
           aria-label={labels.addGoal}
-          className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/40 px-4 py-2 text-sm"
+          className={glass.btnGlass}
           onClick={() => void addKind("goal", { text: labels.goalDefault, done: false })}
         >
           <Target size={16} />
           {labels.addGoal}
         </button>
-        <label className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/40 px-4 py-2 text-sm">
+        <label className={glass.btnGlass}>
           {labels.addColor}
           <input
             type="color"
@@ -261,7 +262,7 @@ export function BoardCanvas({
               type="button"
               title={labels.layerUp}
               aria-label={labels.layerUp}
-              className="rounded-full border border-white/40 bg-white/40 p-2"
+              className={glass.btnIcon}
               onClick={() =>
                 startTransition(async () => {
                   await bringBoardItemForward({ boardId, itemId: selected.id });
@@ -275,7 +276,7 @@ export function BoardCanvas({
               type="button"
               title={labels.layerDown}
               aria-label={labels.layerDown}
-              className="rounded-full border border-white/40 bg-white/40 p-2"
+              className={glass.btnIcon}
               onClick={() =>
                 startTransition(async () => {
                   await sendBoardItemBackward({ boardId, itemId: selected.id });
@@ -289,7 +290,7 @@ export function BoardCanvas({
               type="button"
               title={labels.removeItem}
               aria-label={labels.removeItem}
-              className="rounded-full border border-white/40 bg-white/40 p-2 text-red-700"
+              className={glass.btnIcon}
               onClick={() =>
                 startTransition(async () => {
                   await deleteBoardItem({ boardId, itemId: selected.id });
@@ -311,7 +312,7 @@ export function BoardCanvas({
         {ordered.map((item) => (
           <article
             key={item.id}
-            className="absolute overflow-hidden rounded-[20px] border border-white/50 bg-white/55 shadow-sm"
+            className={`absolute ${styles.item}`}
             style={{
               left: item.x,
               top: item.y,
@@ -326,7 +327,7 @@ export function BoardCanvas({
               type="button"
               title={labels.move}
               aria-label={labels.move}
-              className="absolute top-1 left-1 z-10 rounded-full bg-white/70 p-1"
+              className={styles.handle}
               onPointerDown={(event) => onPointerDown(event, item, "move")}
             >
               <GripVertical size={14} />

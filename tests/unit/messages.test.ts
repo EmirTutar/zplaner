@@ -21,4 +21,22 @@ describe("messages", () => {
       }
     }
   });
+
+  it("keeps daypart greetings in every locale", () => {
+    for (const catalogue of [en, de, tr]) {
+      expect(catalogue.dashboard.morning).toBeTruthy();
+      expect(catalogue.dashboard.afternoon).toBeTruthy();
+      expect(catalogue.dashboard.evening).toBeTruthy();
+      expect(catalogue.dashboard.night).toBeTruthy();
+      expect(catalogue.dashboard.lead).toBeTruthy();
+    }
+  });
+
+  it("keeps motion controls in every locale", () => {
+    for (const catalogue of [en, de, tr]) {
+      expect(catalogue.motion.label).toBeTruthy();
+      expect(catalogue.motion.pause).toBeTruthy();
+      expect(catalogue.motion.play).toBeTruthy();
+    }
+  });
 });

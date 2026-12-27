@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import glass from "@/components/glass/glass.module.css";
 import { requireUser } from "@/modules/auth/session";
+import styles from "@/modules/vision/vision.module.css";
 import {
   createBoard,
   deleteBoard,
@@ -21,7 +22,7 @@ export default async function VisionPage() {
       <section className={`${glass.pane} p-6`}>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-semibold">{t("title")}</h1>
+            <h1 className="text-3xl">{t("title")}</h1>
             <p className="mt-2 opacity-75">{t("lead")}</p>
           </div>
           <form action={createBoard} className="flex flex-wrap items-end gap-2">
@@ -46,7 +47,7 @@ export default async function VisionPage() {
                 <option value="household">{t("household")}</option>
               </select>
             </label>
-            <button className="rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white">
+            <button className={glass.btnPrimary} type="submit">
               {t("create")}
             </button>
           </form>
@@ -55,21 +56,27 @@ export default async function VisionPage() {
 
       {boards.length === 0 ? (
         <section className={`${glass.pane} grid place-items-center gap-3 p-10 text-center`}>
-          <Sparkles size={28} />
+          <span className={glass.iconMark}>
+            <Sparkles size={20} />
+          </span>
           <p>{t("empty")}</p>
           <form action={createBoard}>
             <input type="hidden" name="title" value={t("untitled")} />
             <input type="hidden" name="visibility" value="private" />
-            <button className="rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white">
+            <button className={glass.btnPrimary} type="submit">
               {t("emptyAction")}
             </button>
           </form>
         </section>
       ) : (
         <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {boards.map((board) => (
-            <li key={board.id} className={`${glass.pane} space-y-3 p-5`}>
-              <Link href={`/vision/${board.id}`} className="block text-lg font-semibold">
+          {boards.map((board, index) => (
+            <li
+              key={board.id}
+              className={`${glass.pane} ${styles.board} space-y-3 p-5`}
+              data-tone={String(index % 3)}
+            >
+              <Link href={`/vision/${board.id}`} className={styles.title}>
                 {board.title}
               </Link>
               <p className="text-sm opacity-70">
@@ -85,7 +92,7 @@ export default async function VisionPage() {
                   aria-label={t("rename")}
                   className="min-w-0 flex-1 rounded-full border border-white/40 bg-white/50 px-3 py-1.5 text-sm"
                 />
-                <button className="rounded-full border border-white/40 px-3 py-1.5 text-sm">
+                <button className={glass.btnGlass} type="submit">
                   {t("rename")}
                 </button>
               </form>
@@ -100,13 +107,15 @@ export default async function VisionPage() {
                   <option value="private">{t("private")}</option>
                   <option value="household">{t("household")}</option>
                 </select>
-                <button className="rounded-full border border-white/40 px-3 py-1.5 text-sm">
+                <button className={glass.btnGlass} type="submit">
                   {t("save")}
                 </button>
               </form>
               <form action={deleteBoard}>
                 <input type="hidden" name="boardId" value={board.id} />
-                <button className="text-sm text-red-700">{t("delete")}</button>
+                <button className={glass.btnDanger} type="submit">
+                  {t("delete")}
+                </button>
               </form>
             </li>
           ))}

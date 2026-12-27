@@ -1,6 +1,8 @@
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { MotionToggle } from "@/components/glass/motion-toggle";
+import { ThemeSync } from "@/components/glass/theme-sync";
 import { isLocale, locales } from "@/i18n/config";
 
 export function generateStaticParams() {
@@ -23,7 +25,9 @@ export default async function LocaleLayout({
 
   return (
     <NextIntlClientProvider locale={locale} messages={messages}>
+      <ThemeSync preference="system" persist={false} />
       {children}
+      <MotionToggle />
     </NextIntlClientProvider>
   );
 }

@@ -12,6 +12,7 @@ import {
   updateNotebookVisibility,
 } from "@/modules/notes/actions";
 import { NoteEditor } from "@/modules/notes/note-editor";
+import styles from "@/modules/notes/notes.module.css";
 
 type WorkspaceLabels = {
   back: string;
@@ -35,6 +36,9 @@ type WorkspaceLabels = {
   undo: string;
   redo: string;
   editor: string;
+  addImage: string;
+  uploadTooLarge: string;
+  uploadFailed: string;
   private: string;
   household: string;
   cancel: string;
@@ -64,7 +68,7 @@ export function NotebookWorkspace({
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <Link href="/notes" className={`${glass.surface} px-4 py-2 text-sm font-semibold`}>
+        <Link href="/notes" className={glass.btnGlass}>
           {labels.back}
         </Link>
         {notebook.canEdit ? (
@@ -84,7 +88,7 @@ export function NotebookWorkspace({
               />
               <button
                 type="submit"
-                className={`${glass.surface} px-4 py-2 text-sm font-semibold`}
+                className={glass.btnGlass}
               >
                 {labels.renameNotebook}
               </button>
@@ -111,14 +115,14 @@ export function NotebookWorkspace({
                 <span className="text-sm">{labels.confirmDeleteNotebook}</span>
                 <button
                   type="submit"
-                  className="rounded-full bg-red-700 px-4 py-2 text-sm font-semibold text-white"
+                  className={glass.btnDanger}
                 >
                   {labels.delete}
                 </button>
                 <button
                   type="button"
                   onClick={() => setConfirmNotebook(false)}
-                  className={`${glass.surface} px-4 py-2 text-sm`}
+                  className={glass.btnGlass}
                 >
                   {labels.cancel}
                 </button>
@@ -129,19 +133,19 @@ export function NotebookWorkspace({
                 title={labels.deleteNotebook}
                 aria-label={labels.deleteNotebook}
                 onClick={() => setConfirmNotebook(true)}
-                className={glass.tile}
+                className={glass.btnIcon}
               >
                 <Trash2 size={18} />
               </button>
             )}
           </div>
         ) : (
-          <h1 className="text-2xl font-semibold">{notebook.title}</h1>
+          <h1 className="text-3xl">{notebook.title}</h1>
         )}
       </div>
 
       {notebook.canEdit ? (
-        <h1 className="text-2xl font-semibold">{notebook.title}</h1>
+        <h1 className="text-3xl">{notebook.title}</h1>
       ) : null}
 
       <div className="grid gap-4 lg:grid-cols-[16rem_minmax(0,1fr)]">
@@ -154,7 +158,7 @@ export function NotebookWorkspace({
                 type="submit"
                 title={labels.createNote}
                 aria-label={labels.createNote}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-white"
+                className={glass.btnPrimary}
               >
                 <FilePlus size={16} />
                 {labels.createNote}
@@ -170,7 +174,7 @@ export function NotebookWorkspace({
                   <Link
                     href={`/notes/${notebook.id}?note=${note.id}`}
                     className={`min-w-0 flex-1 rounded-full px-3 py-2 text-sm ${
-                      note.id === selected?.id ? "bg-white/50 font-semibold" : ""
+                      note.id === selected?.id ? styles.selectedNote : ""
                     }`}
                   >
                     {note.title}
@@ -182,14 +186,14 @@ export function NotebookWorkspace({
                         <button
                           type="submit"
                           title={labels.confirmDeleteNote}
-                          className="rounded-full bg-red-700 px-2 py-1 text-xs font-semibold text-white"
+                          className={glass.btnDanger}
                         >
                           {labels.delete}
                         </button>
                         <button
                           type="button"
                           onClick={() => setConfirmNoteId(null)}
-                          className="text-xs"
+                          className={glass.btnGlass}
                         >
                           {labels.cancel}
                         </button>
@@ -200,7 +204,7 @@ export function NotebookWorkspace({
                         title={labels.deleteNote}
                         aria-label={labels.deleteNote}
                         onClick={() => setConfirmNoteId(note.id)}
-                        className={glass.tile}
+                        className={glass.btnIcon}
                       >
                         <Trash2 size={16} />
                       </button>

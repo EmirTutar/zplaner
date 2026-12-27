@@ -12,6 +12,11 @@
     "search": "Search",
     "settings": "Settings"
   },
+  "motion": {
+    "label": "Motion",
+    "pause": "Pause motion",
+    "play": "Play motion"
+  },
   "landing": {
     "kicker": "Household planner",
     "title": "Your days, books, and boards in one glass shelf.",
@@ -103,7 +108,10 @@
     "orderedList": "Numbered list",
     "undo": "Undo",
     "redo": "Redo",
-    "editor": "Note text"
+    "editor": "Note text",
+    "addImage": "Add image",
+    "uploadTooLarge": "File is larger than 2 MB",
+    "uploadFailed": "Could not upload the image"
   },
   "calendar": {
     "title": "Calendar",
@@ -167,5 +175,46 @@
     "removeItem": "Remove item",
     "done": "Done",
     "colorLabel": "Colour"
+  },
+  "dashboard": {
+    "hello": "Hello, {name}",
+    "morning": "Good morning, {name}",
+    "afternoon": "Good afternoon, {name}",
+    "evening": "Good evening, {name}",
+    "night": "Good night, {name}",
+    "lead": "Here is the household today.",
+    "today": "Today",
+    "noEvents": "No events today.",
+    "goals": "Open goals",
+    "noGoals": "No open goals.",
+    "notes": "Recent notes",
+    "noNotes": "No notes yet.",
+    "books": "Agenda books",
+    "noBooks": "No agenda books yet."
+  },
+  "searchPage": {
+    "title": "Search",
+    "placeholder": "Search books, notes, events, and boards",
+    "empty": "No matches."
+  },
+  "settingsPage": {
+    "title": "Settings",
+    "language": "Language",
+    "theme": "Theme",
+    "themeSystem": "System",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "ground": "Ground",
+    "groundDawn": "Dawn",
+    "groundOcean": "Ocean",
+    "groundForest": "Forest",
+    "groundLavender": "Lavender",
+    "groundSunset": "Sunset",
+    "groundSand": "Sand",
+    "timezone": "Timezone",
+    "household": "Household",
+    "householdName": "Household name",
+    "rename": "Rename",
+    "createInvite": "Create invite link"
   }
 }

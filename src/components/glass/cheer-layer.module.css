@@ -1,0 +1,122 @@
+.layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(8px);
+  opacity: 0.72;
+  animation: floatBlob 16s ease-in-out infinite alternate;
+}
+
+.blob[data-blob="a"] {
+  top: 8%;
+  left: 12%;
+  width: 11rem;
+  height: 11rem;
+  background: #ff6b8a;
+}
+
+.blob[data-blob="b"] {
+  top: 18%;
+  right: 8%;
+  width: 9rem;
+  height: 9rem;
+  background: #ffd23f;
+  animation-duration: 19s;
+}
+
+.blob[data-blob="c"] {
+  bottom: 16%;
+  left: 22%;
+  width: 10rem;
+  height: 10rem;
+  background: #3ecfb2;
+  animation-duration: 14s;
+}
+
+.blob[data-blob="d"] {
+  right: 18%;
+  bottom: 10%;
+  width: 12rem;
+  height: 12rem;
+  background: #7b8cff;
+  animation-duration: 21s;
+}
+
+.blob[data-blob="e"] {
+  top: 46%;
+  left: 48%;
+  width: 8rem;
+  height: 8rem;
+  background: #ff9a4a;
+  animation-duration: 17s;
+}
+
+.spark {
+  position: absolute;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: #fff7c2;
+  box-shadow: 0 0 10px 3px rgb(255 236 150 / 0.7);
+  animation: twinkle 3.6s ease-in-out infinite;
+}
+
+.spark[data-spark="1"] { top: 12%; left: 28%; }
+.spark[data-spark="2"] { top: 22%; left: 72%; animation-delay: 0.4s; background: #ffd0ea; }
+.spark[data-spark="3"] { top: 38%; left: 16%; animation-delay: 0.8s; background: #c9fff2; }
+.spark[data-spark="4"] { top: 48%; left: 84%; animation-delay: 1.1s; }
+.spark[data-spark="5"] { top: 64%; left: 34%; animation-delay: 1.5s; background: #ffe0b0; }
+.spark[data-spark="6"] { top: 74%; left: 62%; animation-delay: 0.2s; background: #d7dcff; }
+.spark[data-spark="7"] { top: 18%; left: 52%; animation-delay: 1.8s; background: #ffd0ea; }
+.spark[data-spark="8"] { top: 86%; left: 18%; animation-delay: 0.9s; background: #c9fff2; }
+
+@keyframes floatBlob {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(18px, -22px, 0) scale(1.08);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+:global([data-theme="dark"]) .blob {
+  opacity: 0.42;
+}
+
+:global(html[data-motion="off"]) .blob,
+:global(html[data-motion="off"]) .spark {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blob,
+  .spark {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .blob,
+  .spark {
+    display: none;
+  }
+}

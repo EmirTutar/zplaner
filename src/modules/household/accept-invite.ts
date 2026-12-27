@@ -4,7 +4,7 @@ import { eq } from "drizzle-orm";
 import { redirect } from "next/navigation";
 import { db } from "@/db/client";
 import { invites, memberships, users } from "@/db/schema";
-import { hashToken } from "@/modules/household/actions";
+import { hashToken } from "@/modules/household/token";
 import { isInviteOpen } from "@/modules/household/invite";
 import { hashPassword } from "@/modules/auth/password";
 import { signIn } from "@/modules/auth/auth";

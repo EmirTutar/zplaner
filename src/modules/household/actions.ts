@@ -1,16 +1,13 @@
 "use server";
 
-import { createHash, randomBytes } from "node:crypto";
+import { randomBytes } from "node:crypto";
 import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { db } from "@/db/client";
 import { households, invites } from "@/db/schema";
 import { requireUser } from "@/modules/auth/session";
+import { hashToken } from "@/modules/household/token";
 import { getEnv } from "@/lib/env";
-
-function hashToken(token: string) {
-  return createHash("sha256").update(token).digest("hex");
-}
 
 export async function createInviteLink() {
   const user = await requireUser();
@@ -35,5 +32,3 @@ export async function renameHousehold(formData: FormData) {
   await db.update(households).set({ name }).where(eq(households.id, user.householdId));
   revalidatePath("/settings");
 }
-
-export { hashToken };

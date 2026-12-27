@@ -120,21 +120,21 @@ export default async function CalendarPage({
     <div className={styles.layout}>
       <section className={`${glass.pane} p-6`}>
         <div className={styles.toolbar}>
-          <h1 className="text-2xl font-semibold">{labels.title}</h1>
+          <h1 className="text-3xl">{labels.title}</h1>
           <div className={styles.toolbarGrow} />
           <a
-            className={styles.iconButton}
+            className={glass.btnIcon}
             href={calendarHref({ view, date: shiftAnchor(view, date, -1) })}
             aria-label={labels.previous}
             title={labels.previous}
           >
             <ChevronLeft size={18} />
           </a>
-          <a className={styles.button} href={calendarHref({ view, date: today })}>
+          <a className={glass.btnGlass} href={calendarHref({ view, date: today })}>
             {labels.today}
           </a>
           <a
-            className={styles.iconButton}
+            className={glass.btnIcon}
             href={calendarHref({ view, date: shiftAnchor(view, date, 1) })}
             aria-label={labels.next}
             title={labels.next}
@@ -142,7 +142,8 @@ export default async function CalendarPage({
             <ChevronRight size={18} />
           </a>
           <a
-            className={`${styles.iconButton} ${styles.buttonPrimary}`}
+            className={glass.btnIcon}
+            data-active="true"
             href={calendarHref({ view, date, compose: true })}
             aria-label={labels.newEvent}
             title={labels.newEvent}
@@ -155,8 +156,8 @@ export default async function CalendarPage({
           {(["day", "week", "month"] as const).map((entry) => (
             <a
               key={entry}
-              className={styles.viewLink}
-              data-active={view === entry}
+              className={glass.btnGlass}
+              data-active={view === entry ? "true" : undefined}
               href={calendarHref({ view: entry, date })}
             >
               {labels[entry]}

@@ -81,14 +81,14 @@ export function BookSettings({
             ))}
           </div>
         </fieldset>
-        <button className={styles.primary} type="submit">
+        <button className={glass.btnPrimary} type="submit">
           {labels.save}
         </button>
       </form>
       <form action={deleteBook}>
         <input type="hidden" name="bookId" value={book.id} />
         <button
-          className={styles.danger}
+          className={glass.btnDanger}
           type="submit"
           title={labels.deleteHint}
           aria-label={labels.delete}

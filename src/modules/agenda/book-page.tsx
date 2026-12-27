@@ -41,29 +41,31 @@ export default async function AgendaBookPage({
 
   return (
     <div className={`${styles.pageRise} space-y-5`}>
-      <section className={`${glass.pane} p-6`}>
-        <Link
-          href="/agenda"
-          className="inline-flex items-center gap-2 text-sm opacity-80"
-          title={t("back")}
-        >
-          <ArrowLeft size={16} aria-hidden="true" />
-          {t("back")}
-        </Link>
-        <h1 className="mt-3 text-2xl font-semibold">{book.title}</h1>
-        <p className="mt-1 text-sm opacity-75">
-          {book.kind === "time" ? t("kindTime") : t("kindTopic")}
-          {" · "}
-          {book.visibility === "private" ? common("private") : common("household")}
-        </p>
+      <section className={styles.openBook} data-cover={book.cover}>
+        <div className={styles.openHead}>
+          <Link
+            href="/agenda"
+            className={glass.btnGlass}
+            title={t("back")}
+          >
+            <ArrowLeft size={16} aria-hidden="true" />
+            {t("back")}
+          </Link>
+          <h1 className="mt-3 text-3xl">{book.title}</h1>
+          <p className={styles.openMeta}>
+            {book.kind === "time" ? t("kindTime") : t("kindTopic")}
+            {" · "}
+            {book.visibility === "private" ? common("private") : common("household")}
+          </p>
+        </div>
 
-        <div className="mt-6 grid gap-6 lg:grid-cols-[16rem_minmax(0,1fr)]">
-          <div>
+        <div className={styles.spread}>
+          <aside className={styles.index}>
             <h2 className="text-sm font-semibold">{t("pages")}</h2>
             {pages.length === 0 ? (
-              <p className="mt-2 text-sm opacity-75">{t("emptyPages")}</p>
+              <p className="mt-2 text-sm">{t("emptyPages")}</p>
             ) : (
-              <ul className="mt-2 space-y-1">
+              <ul className={styles.pageList}>
                 {pages.map((page) => {
                   const label =
                     book.kind === "time" && page.pageDate
@@ -74,9 +76,8 @@ export default async function AgendaBookPage({
                     <li key={page.id}>
                       <Link
                         href={`/agenda/${book.id}?page=${page.id}`}
-                        className={`block rounded-full px-3 py-2 text-sm ${
-                          active ? "bg-[var(--accent)] text-white" : "hover:bg-white/40"
-                        }`}
+                        className={styles.pageLink}
+                        data-active={active ? "true" : "false"}
                         aria-current={active ? "page" : undefined}
                       >
                         {label}
@@ -100,7 +101,7 @@ export default async function AgendaBookPage({
                     className={styles.field}
                   />
                 </label>
-                <button className={styles.primary} type="submit">
+                <button className={glass.btnPrimary} type="submit">
                   {t("addDatePage")}
                 </button>
               </form>
@@ -113,14 +114,14 @@ export default async function AgendaBookPage({
                   {t("pageTitle")}
                   <input name="title" required maxLength={120} className={styles.field} />
                 </label>
-                <button className={styles.primary} type="submit">
+                <button className={glass.btnPrimary} type="submit">
                   {t("addNamedPage")}
                 </button>
               </form>
             ) : null}
-          </div>
+          </aside>
 
-          <div>
+          <div className={styles.page}>
             {selected ? (
               <form action={updatePage} className="space-y-3">
                 <input type="hidden" name="bookId" value={book.id} />
@@ -140,13 +141,13 @@ export default async function AgendaBookPage({
                 ) : (
                   <>
                     <input type="hidden" name="title" value={selected.title} />
-                    <p className="text-sm font-semibold">
+                    <p className={styles.pageDate}>
                       {selected.pageDate
                         ? formatAgendaDate(selected.pageDate, user.locale, "UTC")
                         : selected.title}
                     </p>
                     {selected.pageDate ? (
-                      <p className="text-xs opacity-70">{dateKeyFromPageDate(selected.pageDate)}</p>
+                      <p className={styles.pageKey}>{dateKeyFromPageDate(selected.pageDate)}</p>
                     ) : null}
                   </>
                 )}
@@ -160,20 +161,20 @@ export default async function AgendaBookPage({
                   />
                 </label>
                 {book.canEdit ? (
-                  <button className={styles.primary} type="submit">
+                  <button className={glass.btnPrimary} type="submit">
                     {common("save")}
                   </button>
                 ) : null}
               </form>
             ) : (
-              <p className="text-sm opacity-75">{t("emptyPages")}</p>
+              <p className="text-sm">{t("emptyPages")}</p>
             )}
 
             {book.canEdit && selected ? (
               <form action={deletePage} className="mt-3">
                 <input type="hidden" name="bookId" value={book.id} />
                 <input type="hidden" name="pageId" value={selected.id} />
-                <button className={styles.danger} type="submit">
+                <button className={glass.btnDanger} type="submit">
                   {t("deletePage")}
                 </button>
               </form>
@@ -182,16 +183,18 @@ export default async function AgendaBookPage({
         </div>
       </section>
 
-      <section className={`${glass.pane} p-6`}>
+      <section className={`${glass.pane} ${styles.events}`}>
         <h2 className="text-lg font-semibold">{t("linkedEvents")}</h2>
         {events.length === 0 ? (
-          <p className="mt-2 text-sm opacity-75">{t("noEvents")}</p>
+          <p className="mt-2 text-sm" style={{ color: "var(--muted)" }}>
+            {t("noEvents")}
+          </p>
         ) : (
           <ul className="mt-3 space-y-2">
             {events.map((event) => (
               <li key={event.id} className="text-sm">
                 <span className="font-medium">{event.title}</span>
-                <span className="opacity-70">
+                <span style={{ color: "var(--muted)" }}>
                   {" · "}
                   {formatAgendaDate(event.startsAt, user.locale, user.timezone)}
                 </span>

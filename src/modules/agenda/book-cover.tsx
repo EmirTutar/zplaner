@@ -21,6 +21,7 @@ export function BookCover({
       title={book.title}
     >
       <article className={styles.cover} data-cover={book.cover}>
+        <span className={styles.ribbon} aria-hidden="true" />
         <h2 className={styles.coverTitle}>{book.title}</h2>
         <p className={styles.coverMeta}>
           {kindLabel}

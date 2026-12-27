@@ -27,7 +27,7 @@ export function IcalDetail({
         <h2 id="ical-detail-title" className="text-xl font-semibold">
           {item.title}
         </h2>
-        <a className={styles.button} href={calendarHref({ view, date })}>
+        <a className={glass.btnGlass} href={calendarHref({ view, date })}>
           {labels.close}
         </a>
       </div>

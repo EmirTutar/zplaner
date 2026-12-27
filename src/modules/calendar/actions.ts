@@ -6,6 +6,7 @@ import { notFound, redirect } from "next/navigation";
 import { db } from "@/db/client";
 import { canEditContent, canReadContent } from "@/db/queries/access";
 import { books, events, icalSources } from "@/db/schema";
+import { isAgendaBookKind } from "@/modules/agenda/kinds";
 import { requireUser } from "@/modules/auth/session";
 import {
   refreshSource,
@@ -45,6 +46,7 @@ async function assertBookReadable(
     .limit(1);
   if (
     !book ||
+    !isAgendaBookKind(book.kind) ||
     !canReadContent({
       userId,
       ownerId: book.ownerId,

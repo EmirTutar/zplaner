@@ -100,7 +100,7 @@ export function EventForm({
         <h2 id="event-form-title" className="text-xl font-semibold">
           {event ? labels.editEvent : labels.newEvent}
         </h2>
-        <a className={styles.button} href={calendarHref({ view, date })}>
+        <a className={glass.btnGlass} href={calendarHref({ view, date })}>
           {labels.close}
         </a>
       </div>
@@ -183,10 +183,10 @@ export function EventForm({
           </select>
         </label>
         <div className={styles.row}>
-          <button className={`${styles.button} ${styles.buttonPrimary}`} type="submit">
+          <button className={glass.btnPrimary} type="submit">
             {labels.save}
           </button>
-          <a className={styles.button} href={calendarHref({ view, date })}>
+          <a className={glass.btnGlass} href={calendarHref({ view, date })}>
             {labels.cancel}
           </a>
         </div>
@@ -196,7 +196,7 @@ export function EventForm({
           <input type="hidden" name="eventId" value={event.id} />
           <input type="hidden" name="view" value={view} />
           <input type="hidden" name="date" value={date} />
-          <button className={styles.button} type="submit">
+          <button className={glass.btnDanger} type="submit">
             {labels.delete}
           </button>
         </form>

@@ -36,7 +36,7 @@ export default async function BoardPage({ boardId }: { boardId: string }) {
             aria-label={t("rename")}
             className="min-w-48 flex-1 rounded-full border border-white/40 bg-white/50 px-4 py-2 text-xl font-semibold"
           />
-          <button className="rounded-full border border-white/40 px-4 py-2 text-sm">
+          <button className={glass.btnGlass} type="submit">
             {t("rename")}
           </button>
         </form>
@@ -52,13 +52,15 @@ export default async function BoardPage({ boardId }: { boardId: string }) {
               <option value="private">{t("private")}</option>
               <option value="household">{t("household")}</option>
             </select>
-            <button className="rounded-full border border-white/40 px-3 py-2 text-sm">
+            <button className={glass.btnGlass} type="submit">
               {t("save")}
             </button>
           </form>
           <form action={deleteBoard}>
             <input type="hidden" name="boardId" value={board.id} />
-            <button className="rounded-full px-3 py-2 text-sm text-red-700">{t("delete")}</button>
+            <button className={glass.btnDanger} type="submit">
+              {t("delete")}
+            </button>
           </form>
         </div>
       </section>

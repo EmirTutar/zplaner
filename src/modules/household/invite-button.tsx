@@ -1,11 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import glass from "@/components/glass/glass.module.css";
 
 export function InviteButton({
   createInvite,
+  label,
 }: {
   createInvite: () => Promise<string>;
+  label: string;
 }) {
   const [link, setLink] = useState<string | null>(null);
 
@@ -13,12 +16,12 @@ export function InviteButton({
     <div className="space-y-2">
       <button
         type="button"
-        className="rounded-full bg-[var(--accent)] px-4 py-1.5 text-sm text-white"
+        className={glass.btnPrimary}
         onClick={async () => {
           setLink(await createInvite());
         }}
       >
-        Create invite link
+        {label}
       </button>
       {link ? <p className="break-all text-sm">{link}</p> : null}
     </div>

@@ -36,8 +36,9 @@ function EventChip({
     : formatTime(item.startsAt, locale, timeZone);
 
   return (
-    <a className={styles.chip} data-kind={item.kind} href={href}>
-      <span className={styles.muted}>{time}</span> {item.title}
+    <a className={styles.chip} data-kind={item.kind} href={href} title={item.title}>
+      <span className={styles.chipTime}>{time}</span>
+      <span className={styles.chipTitle}>{item.title}</span>
     </a>
   );
 }
@@ -89,7 +90,8 @@ export function CalendarGrid({
   const currentMonth = date.slice(0, 7);
 
   return (
-    <div className={view === "week" ? styles.week : styles.month}>
+    <div className={styles.board}>
+      <div className={view === "week" ? styles.week : styles.month}>
       {days.map((day) => {
         const dayItems = items.filter((item) =>
           itemOccursOnDay(item, day, timeZone),
@@ -101,13 +103,14 @@ export function CalendarGrid({
             data-outside={
               view === "month" && !day.startsWith(currentMonth) ? "true" : "false"
             }
+            data-today={day === today ? "true" : "false"}
+            data-hue={String(days.indexOf(day) % 7)}
           >
             <a
               href={calendarHref({ view: "day", date: day })}
-              className={styles.muted}
+              className={styles.dayHead}
             >
               {formatWeekdayShort(day, locale)} {formatDayNumber(day)}
-              {day === today ? " ·" : ""}
             </a>
             {dayItems.map((item) => (
               <EventChip
@@ -123,6 +126,7 @@ export function CalendarGrid({
           </section>
         );
       })}
+      </div>
     </div>
   );
 }

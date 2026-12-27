@@ -69,7 +69,7 @@ export function CreateBookForm({
           ))}
         </div>
       </fieldset>
-      <button className={styles.primary} type="submit">
+      <button className={glass.btnPrimary} type="submit">
         {labels.submit}
       </button>
     </form>

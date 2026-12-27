@@ -18,7 +18,9 @@ export function EmptyShelf({
 }) {
   return (
     <section className={`${glass.pane} flex flex-col items-center gap-4 px-6 py-12 text-center`}>
-      <NotebookPen size={36} aria-hidden="true" />
+      <span className={glass.iconMark}>
+        <NotebookPen size={20} aria-hidden="true" />
+      </span>
       <p className="max-w-sm text-base opacity-80">{empty}</p>
       <div className="w-full max-w-xl text-left">
         <CreateNotebookForm labels={labels} />

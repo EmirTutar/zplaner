@@ -33,7 +33,7 @@ export const createNoteSchema = z.object({
 export const saveNoteSchema = z.object({
   noteId: idSchema,
   title: titleSchema,
-  docJson: z.unknown(),
+  docJson: z.string().min(2),
 });
 
 export const noteIdSchema = z.object({

@@ -30,7 +30,7 @@ export function IconRail({ labels }: { labels: Record<(typeof items)[number]["ke
     <>
       <nav
         aria-label="Primary"
-        className={`${glass.rail} fixed top-4 left-4 hidden h-[calc(100dvh-2rem)] w-[72px] flex-col items-center gap-2 py-4 md:flex`}
+        className={`${glass.rail} fixed top-4 left-4 z-20 hidden h-[calc(100dvh-2rem)] w-[72px] flex-col items-center gap-2 py-4 md:flex`}
       >
         {items.map((item) => {
           const Icon = item.icon;
@@ -43,6 +43,7 @@ export function IconRail({ labels }: { labels: Record<(typeof items)[number]["ke
               aria-label={labels[item.key]}
               className={glass.tile}
               data-active={active}
+              data-tone={item.key}
             >
               <Icon size={20} />
             </Link>
@@ -51,7 +52,7 @@ export function IconRail({ labels }: { labels: Record<(typeof items)[number]["ke
       </nav>
       <nav
         aria-label="Primary"
-        className={`${glass.rail} fixed right-3 bottom-3 left-3 flex items-center justify-around px-2 py-2 md:hidden`}
+        className={`${glass.rail} fixed right-3 bottom-3 left-3 z-20 flex items-center justify-around px-2 py-2 md:hidden`}
       >
         {items.map((item) => {
           const Icon = item.icon;
@@ -64,6 +65,7 @@ export function IconRail({ labels }: { labels: Record<(typeof items)[number]["ke
               aria-label={labels[item.key]}
               className={glass.tile}
               data-active={active}
+              data-tone={item.key}
             >
               <Icon size={20} />
             </Link>

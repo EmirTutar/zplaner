@@ -3,6 +3,7 @@ import {
   deleteSource,
   refreshSources,
 } from "@/modules/calendar/actions";
+import glass from "@/components/glass/glass.module.css";
 import styles from "@/modules/calendar/calendar.module.css";
 import type { CalendarLabels } from "@/modules/calendar/event-form";
 import type { CalendarSourceItem } from "@/modules/calendar/queries";
@@ -28,7 +29,7 @@ export function SourcePanel({
         <form action={refreshSources}>
           <input type="hidden" name="view" value={view} />
           <input type="hidden" name="date" value={date} />
-          <button className={styles.button} type="submit">
+          <button className={glass.btnGlass} type="submit">
             {labels.refresh}
           </button>
         </form>
@@ -36,7 +37,7 @@ export function SourcePanel({
       {sources.map((source) => (
         <div key={source.id} className={styles.sourceRow}>
           <strong>{source.name}</strong>
-          <span className={styles.muted}>{source.url}</span>
+          <span className={styles.sourceUrl}>{source.url}</span>
           {source.lastError ? (
             <p className={styles.error}>
               {labels.lastError}: {source.lastError}
@@ -47,14 +48,14 @@ export function SourcePanel({
               <input type="hidden" name="sourceId" value={source.id} />
               <input type="hidden" name="view" value={view} />
               <input type="hidden" name="date" value={date} />
-              <button className={styles.button} type="submit">
+              <button className={glass.btnGlass} type="submit">
                 {labels.refresh}
               </button>
             </form>
             {source.canEdit ? (
               <form action={deleteSource}>
                 <input type="hidden" name="sourceId" value={source.id} />
-                <button className={styles.button} type="submit">
+                <button className={glass.btnDanger} type="submit">
                   {labels.delete}
                 </button>
               </form>
@@ -79,7 +80,7 @@ export function SourcePanel({
             <option value="household">{labels.household}</option>
           </select>
         </label>
-        <button className={`${styles.button} ${styles.buttonPrimary}`} type="submit">
+        <button className={glass.btnPrimary} type="submit">
           {labels.addSource}
         </button>
       </form>

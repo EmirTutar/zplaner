@@ -1,6 +1,11 @@
 .layout {
   display: grid;
   gap: 1rem;
+  min-width: 0;
+}
+
+.layout > * {
+  min-width: 0;
 }
 
 .toolbar {
@@ -17,6 +22,7 @@
 
 .heading {
   overflow-wrap: anywhere;
+  color: var(--ink);
 }
 
 .views {
@@ -33,12 +39,26 @@
   min-height: 2.5rem;
   padding: 0.4rem 0.9rem;
   border-radius: 999px;
-  border: 1px solid rgb(255 255 255 / 0.45);
-  background: rgb(255 255 255 / 0.38);
-  color: inherit;
+  border: 1px solid var(--line);
+  background: var(--field);
+  color: var(--ink);
   text-decoration: none;
   font: inherit;
   cursor: pointer;
+  transition:
+    transform 0.2s cubic-bezier(0.2, 0.9, 0.25, 1),
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.button:hover,
+.viewLink:hover,
+.iconButton:hover,
+.button:focus-visible,
+.viewLink:focus-visible,
+.iconButton:focus-visible {
+  transform: translateY(-1px);
 }
 
 .iconButton {
@@ -48,34 +68,72 @@
 
 .viewLink[data-active="true"],
 .buttonPrimary {
-  background: #0f6e62;
-  color: white;
+  background: var(--accent);
+  color: var(--on-accent);
   border-color: transparent;
 }
 
-:global([data-theme="dark"]) .viewLink[data-active="true"],
-:global([data-theme="dark"]) .buttonPrimary {
-  background: #3dceb6;
-  color: #08221e;
+.board {
+  max-width: 100%;
+  overflow-x: auto;
 }
 
 .week,
 .month {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 0.4rem;
+  grid-template-columns: repeat(7, minmax(7.4rem, 1fr));
+  gap: 0.5rem;
 }
 
 .dayColumn,
 .monthCell {
-  min-height: 7rem;
-  padding: 0.55rem;
+  min-height: 8.2rem;
+  padding: 0.6rem;
   border-radius: 16px;
-  background: rgb(255 255 255 / 0.28);
+  color: #1a2230;
+  background: #fff7fb;
+  border: 1px solid rgb(48 32 44 / 0.1);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7);
+  transition:
+    transform 0.2s cubic-bezier(0.2, 0.9, 0.25, 1),
+    box-shadow 0.2s ease;
+}
+
+.dayColumn[data-hue="0"],
+.monthCell[data-hue="0"] { background: #ffd6e4; }
+.dayColumn[data-hue="1"],
+.monthCell[data-hue="1"] { background: #ffe7a8; }
+.dayColumn[data-hue="2"],
+.monthCell[data-hue="2"] { background: #c9f3e6; }
+.dayColumn[data-hue="3"],
+.monthCell[data-hue="3"] { background: #d5e0ff; }
+.dayColumn[data-hue="4"],
+.monthCell[data-hue="4"] { background: #ead8ff; }
+.dayColumn[data-hue="5"],
+.monthCell[data-hue="5"] { background: #ffdcc0; }
+.dayColumn[data-hue="6"],
+.monthCell[data-hue="6"] { background: #d7f0d4; }
+
+.dayHead {
+  display: inline-flex;
+  margin-bottom: 0.35rem;
+  color: #1a2230;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+
+.dayColumn[data-today="true"],
+.monthCell[data-today="true"] {
+  background: linear-gradient(180deg, #ffd0e0, #fff4f8);
+  box-shadow:
+    inset 0 0 0 2px #c42b6a,
+    inset 0 1px 0 rgb(255 255 255 / 0.7);
 }
 
 .monthCell[data-outside="true"] {
-  opacity: 0.55;
+  opacity: 0.72;
 }
 
 .dayList {
@@ -84,26 +142,53 @@
 }
 
 .chip {
-  display: block;
+  display: grid;
+  gap: 0.12rem;
   width: 100%;
   margin-top: 0.35rem;
-  padding: 0.3rem 0.45rem;
+  padding: 0.42rem 0.55rem;
   border: 0;
-  border-radius: 10px;
-  background: rgb(15 110 98 / 0.16);
-  color: inherit;
+  border-radius: 12px;
+  background: #d8f6ef;
+  color: #0d3d36;
   text-align: left;
   text-decoration: none;
   font: inherit;
-  font-size: 0.85rem;
+  box-shadow: inset 3px 0 0 #0f8a78;
+  transition:
+    transform 0.2s cubic-bezier(0.2, 0.9, 0.25, 1),
+    box-shadow 0.2s ease;
+}
+
+.chip:hover,
+.chip:focus-visible {
+  transform: translateY(-1px);
 }
 
 .chip[data-kind="ical"] {
-  background: rgb(61 90 140 / 0.16);
+  background: #dde4ff;
+  color: #1c2d66;
+  box-shadow: inset 3px 0 0 #4d6fd6;
+}
+
+.chipTime {
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+}
+
+.chipTitle {
+  overflow: hidden;
+  font-size: 0.86rem;
+  font-weight: 650;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
 }
 
 .muted {
-  opacity: 0.7;
+  color: var(--muted);
   font-size: 0.85rem;
 }
 
@@ -116,6 +201,18 @@
   width: min(28rem, calc(100vw - 2rem));
   overflow: auto;
   padding: 1.25rem;
+  animation: slideIn 0.28s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .form {
@@ -127,6 +224,7 @@
   display: grid;
   gap: 0.3rem;
   font-size: 0.92rem;
+  color: var(--ink);
 }
 
 .form input,
@@ -136,9 +234,9 @@
   min-height: 2.5rem;
   padding: 0.45rem 0.7rem;
   border-radius: 12px;
-  border: 1px solid rgb(255 255 255 / 0.5);
-  background: rgb(255 255 255 / 0.55);
-  color: inherit;
+  border: 1px solid var(--line);
+  background: var(--field);
+  color: var(--ink);
   font: inherit;
 }
 
@@ -162,20 +260,96 @@
   display: grid;
   gap: 0.35rem;
   padding: 0.75rem 0;
-  border-top: 1px solid rgb(255 255 255 / 0.28);
+  border-top: 1px solid var(--line);
 }
 
-.error {
-  color: #b42318;
+.sourceUrl {
+  overflow-wrap: anywhere;
+  color: var(--muted);
   font-size: 0.85rem;
 }
 
-@media (max-width: 767px) {
+.error {
+  color: var(--danger);
+  font-size: 0.85rem;
+}
+
+:global(html[data-theme="dark"]) .dayColumn,
+:global(html[data-theme="dark"]) .monthCell,
+:global([data-theme="dark"]) .dayColumn,
+:global([data-theme="dark"]) .monthCell {
+  color: #f7f3ea;
+  border-color: rgb(255 255 255 / 0.1);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
+}
+
+:global(html[data-theme="dark"]) .dayColumn[data-hue="0"],
+:global(html[data-theme="dark"]) .monthCell[data-hue="0"],
+:global([data-theme="dark"]) .dayColumn[data-hue="0"],
+:global([data-theme="dark"]) .monthCell[data-hue="0"] { background: #4a2436; }
+:global(html[data-theme="dark"]) .dayColumn[data-hue="1"],
+:global(html[data-theme="dark"]) .monthCell[data-hue="1"],
+:global([data-theme="dark"]) .dayColumn[data-hue="1"],
+:global([data-theme="dark"]) .monthCell[data-hue="1"] { background: #4a3c1c; }
+:global(html[data-theme="dark"]) .dayColumn[data-hue="2"],
+:global(html[data-theme="dark"]) .monthCell[data-hue="2"],
+:global([data-theme="dark"]) .dayColumn[data-hue="2"],
+:global([data-theme="dark"]) .monthCell[data-hue="2"] { background: #1c3d36; }
+:global(html[data-theme="dark"]) .dayColumn[data-hue="3"],
+:global(html[data-theme="dark"]) .monthCell[data-hue="3"],
+:global([data-theme="dark"]) .dayColumn[data-hue="3"],
+:global([data-theme="dark"]) .monthCell[data-hue="3"] { background: #243056; }
+:global(html[data-theme="dark"]) .dayColumn[data-hue="4"],
+:global(html[data-theme="dark"]) .monthCell[data-hue="4"],
+:global([data-theme="dark"]) .dayColumn[data-hue="4"],
+:global([data-theme="dark"]) .monthCell[data-hue="4"] { background: #3a2a52; }
+:global(html[data-theme="dark"]) .dayColumn[data-hue="5"],
+:global(html[data-theme="dark"]) .monthCell[data-hue="5"],
+:global([data-theme="dark"]) .dayColumn[data-hue="5"],
+:global([data-theme="dark"]) .monthCell[data-hue="5"] { background: #4a3224; }
+:global(html[data-theme="dark"]) .dayColumn[data-hue="6"],
+:global(html[data-theme="dark"]) .monthCell[data-hue="6"],
+:global([data-theme="dark"]) .dayColumn[data-hue="6"],
+:global([data-theme="dark"]) .monthCell[data-hue="6"] { background: #243c28; }
+
+:global(html[data-theme="dark"]) .dayHead,
+:global([data-theme="dark"]) .dayHead {
+  color: #f7f3ea;
+}
+
+:global(html[data-theme="dark"]) .dayColumn[data-today="true"],
+:global(html[data-theme="dark"]) .monthCell[data-today="true"],
+:global([data-theme="dark"]) .dayColumn[data-today="true"],
+:global([data-theme="dark"]) .monthCell[data-today="true"] {
+  background: linear-gradient(180deg, #5a2a40, #2a1c2c);
+  box-shadow: inset 0 0 0 2px #ff8fb3;
+}
+
+:global(html[data-theme="dark"]) .chip,
+:global([data-theme="dark"]) .chip {
+  background: #1f4a43;
+  color: #e7fffa;
+}
+
+:global(html[data-theme="dark"]) .chip[data-kind="ical"],
+:global([data-theme="dark"]) .chip[data-kind="ical"] {
+  background: #2a3560;
+  color: #eef1ff;
+}
+
+@media (max-width: 979px) {
   .week,
   .month {
     grid-template-columns: 1fr;
   }
 
+  .dayColumn,
+  .monthCell {
+    min-height: 4.6rem;
+  }
+}
+
+@media (max-width: 767px) {
   .toolbarGrow {
     flex-basis: 100%;
     height: 0;
@@ -188,14 +362,42 @@
     bottom: 4.5rem;
     width: auto;
     max-height: 75dvh;
+    animation-name: slideUp;
   }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+:global(html[data-motion="off"]) .slide {
+  animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .button,
   .viewLink,
   .iconButton,
-  .chip {
+  .chip,
+  .dayColumn,
+  .monthCell,
+  .slide {
     transition: none;
+    animation: none;
+  }
+
+  .button:hover,
+  .viewLink:hover,
+  .iconButton:hover,
+  .chip:hover,
+  .chip:focus-visible {
+    transform: none;
   }
 }

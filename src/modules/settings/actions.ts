@@ -20,7 +20,8 @@ export async function updateLocale(formData: FormData) {
   await db.update(users).set({ locale }).where(eq(users.id, user.id));
   const cookieStore = await cookies();
   cookieStore.set("zplaner_locale", locale, { path: "/" });
-  revalidatePath("/");
+  revalidatePath("/", "layout");
+  revalidatePath("/settings");
 }
 
 export async function updateTheme(formData: FormData) {
@@ -33,7 +34,8 @@ export async function updateTheme(formData: FormData) {
     .update(users)
     .set({ theme: theme as (typeof themes)[number] })
     .where(eq(users.id, user.id));
-  revalidatePath("/");
+  revalidatePath("/", "layout");
+  revalidatePath("/settings");
 }
 
 export async function updateGround(formData: FormData) {
@@ -43,7 +45,8 @@ export async function updateGround(formData: FormData) {
     throw new Error("Unsupported ground");
   }
   await db.update(users).set({ ground }).where(eq(users.id, user.id));
-  revalidatePath("/");
+  revalidatePath("/", "layout");
+  revalidatePath("/settings");
 }
 
 export async function updateTimezone(formData: FormData) {
@@ -53,5 +56,6 @@ export async function updateTimezone(formData: FormData) {
     throw new Error("Timezone is required");
   }
   await db.update(users).set({ timezone }).where(eq(users.id, user.id));
-  revalidatePath("/");
+  revalidatePath("/", "layout");
+  revalidatePath("/settings");
 }

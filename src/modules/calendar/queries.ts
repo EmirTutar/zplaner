@@ -10,6 +10,7 @@ import {
   icalSources,
   memberships,
 } from "@/db/schema";
+import { isAgendaBookKind } from "@/modules/agenda/kinds";
 import { expandEventsForRange } from "@/modules/calendar/expand";
 import {
   addDaysIso,
@@ -100,8 +101,10 @@ export async function listCalendarBooks(
     .where(eq(books.householdId, user.householdId));
 
   return rows
-    .filter((row) =>
-      canReadContent(accessFor(user, memberIds, row.ownerId, row.visibility)),
+    .filter(
+      (row) =>
+        isAgendaBookKind(row.kind) &&
+        canReadContent(accessFor(user, memberIds, row.ownerId, row.visibility)),
     )
     .map((row) => ({ id: row.id, title: row.title }));
 }

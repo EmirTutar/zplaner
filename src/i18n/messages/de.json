@@ -12,6 +12,11 @@
     "search": "Suche",
     "settings": "Einstellungen"
   },
+  "motion": {
+    "label": "Bewegung",
+    "pause": "Bewegung anhalten",
+    "play": "Bewegung starten"
+  },
   "landing": {
     "kicker": "Haushaltsplaner",
     "title": "Tage, Bücher und Boards auf einem Glasregal.",
@@ -103,7 +108,10 @@
     "orderedList": "Nummerierte Liste",
     "undo": "Rückgängig",
     "redo": "Wiederholen",
-    "editor": "Notiztext"
+    "editor": "Notiztext",
+    "addImage": "Bild hinzufügen",
+    "uploadTooLarge": "Datei ist größer als 2 MB",
+    "uploadFailed": "Bild konnte nicht hochgeladen werden"
   },
   "calendar": {
     "title": "Kalender",
@@ -167,5 +175,46 @@
     "removeItem": "Element entfernen",
     "done": "Erledigt",
     "colorLabel": "Farbe"
+  },
+  "dashboard": {
+    "hello": "Hallo, {name}",
+    "morning": "Guten Morgen, {name}",
+    "afternoon": "Guten Tag, {name}",
+    "evening": "Guten Abend, {name}",
+    "night": "Gute Nacht, {name}",
+    "lead": "So sieht der Haushalt heute aus.",
+    "today": "Heute",
+    "noEvents": "Heute keine Termine.",
+    "goals": "Offene Ziele",
+    "noGoals": "Keine offenen Ziele.",
+    "notes": "Letzte Notizen",
+    "noNotes": "Noch keine Notizen.",
+    "books": "Agenda-Bücher",
+    "noBooks": "Noch keine Agenda-Bücher."
+  },
+  "searchPage": {
+    "title": "Suche",
+    "placeholder": "Bücher, Notizen, Termine und Boards suchen",
+    "empty": "Keine Treffer."
+  },
+  "settingsPage": {
+    "title": "Einstellungen",
+    "language": "Sprache",
+    "theme": "Darstellung",
+    "themeSystem": "System",
+    "themeLight": "Hell",
+    "themeDark": "Dunkel",
+    "ground": "Hintergrund",
+    "groundDawn": "Morgen",
+    "groundOcean": "Ozean",
+    "groundForest": "Wald",
+    "groundLavender": "Lavendel",
+    "groundSunset": "Abendrot",
+    "groundSand": "Sand",
+    "timezone": "Zeitzone",
+    "household": "Haushalt",
+    "householdName": "Name des Haushalts",
+    "rename": "Umbenennen",
+    "createInvite": "Einladungslink erstellen"
   }
 }
