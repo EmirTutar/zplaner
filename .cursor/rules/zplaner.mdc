@@ -1,0 +1,14 @@
+---
+description: zplaner project conventions for every change
+alwaysApply: true
+---
+
+# zplaner
+
+Follow `AGENTS.md`, `DESIGN.md`, and `docs/superpowers/specs/2026-12-27-zplaner-design.md`.
+
+- Commit as the signed-in git user. Never add an AI co-author.
+- UI copy lives in `en`, `de`, and `tr` message files. Persist locale on the account.
+- Postgres via `DATABASE_URL`. Check session, membership, and private/household visibility on every data read.
+- Glass and the icon rail live in shared UI. Features reuse them.
+- Keep modules small: auth, household, dashboard, agenda, notes, calendar, vision, search, files, settings.
