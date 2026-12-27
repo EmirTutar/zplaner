@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "title": "zplaner",
+    "description": "Ajandalar, notlar, zaman ve vizyon için bir hane planlayıcısı."
+  },
+  "nav": {
+    "dashboard": "Panel",
+    "agenda": "Ajanda",
+    "notes": "Notlar",
+    "calendar": "Takvim",
+    "vision": "Vizyon",
+    "search": "Ara",
+    "settings": "Ayarlar"
+  },
+  "landing": {
+    "kicker": "Hane planlayıcısı",
+    "title": "Günlerin, kitapların ve panoların tek cam rafta.",
+    "body": "zplaner özel notları ortak hane planlarının yanında tutar. Fork edin, kendiniz barındırın ve kendi kurulumunuzla giriş yapın.",
+    "setup": "Kurulumu başlat",
+    "login": "Giriş yap"
+  },
+  "auth": {
+    "setupTitle": "Bu haneyi oluştur",
+    "setupBody": "İlk hesap bu kurulumun üyesi olur.",
+    "loginTitle": "Giriş yap",
+    "email": "E-posta",
+    "password": "Şifre",
+    "name": "Ad",
+    "household": "Hane adı",
+    "submitSetup": "Haneyi oluştur",
+    "submitLogin": "Giriş yap",
+    "inviteTitle": "Haneye katıl",
+    "inviteSubmit": "Hesap oluştur",
+    "invalid": "E-posta veya şifre yanlış.",
+    "closed": "Kurulum zaten tamamlandı."
+  },
+  "common": {
+    "empty": "Henüz bir şey yok",
+    "create": "Oluştur",
+    "save": "Kaydet",
+    "delete": "Sil",
+    "cancel": "Vazgeç",
+    "private": "Özel",
+    "household": "Hane",
+    "search": "Ara",
+    "logout": "Çıkış"
+  }
+}

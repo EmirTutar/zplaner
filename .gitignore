@@ -56,6 +56,9 @@ Desktop.ini
 /data/
 /uploads/
 
+# worktrees
+.worktrees/
+
 # misc
 .turbo
 .cache

@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "title": "zplaner",
+    "description": "Ein Haushaltsplaner für Agenden, Notizen, Zeit und Vision."
+  },
+  "nav": {
+    "dashboard": "Übersicht",
+    "agenda": "Agenda",
+    "notes": "Notizen",
+    "calendar": "Kalender",
+    "vision": "Vision",
+    "search": "Suche",
+    "settings": "Einstellungen"
+  },
+  "landing": {
+    "kicker": "Haushaltsplaner",
+    "title": "Tage, Bücher und Boards auf einem Glasregal.",
+    "body": "zplaner hält private Notizen neben gemeinsamen Haushaltsplänen. Forken, selbst hosten und mit dem eigenen Setup anmelden.",
+    "setup": "Setup starten",
+    "login": "Anmelden"
+  },
+  "auth": {
+    "setupTitle": "Haushalt anlegen",
+    "setupBody": "Das erste Konto wird Mitglied dieser Instanz.",
+    "loginTitle": "Anmelden",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "name": "Name",
+    "household": "Name des Haushalts",
+    "submitSetup": "Haushalt anlegen",
+    "submitLogin": "Anmelden",
+    "inviteTitle": "Haushalt beitreten",
+    "inviteSubmit": "Konto anlegen",
+    "invalid": "E-Mail oder Passwort ist falsch.",
+    "closed": "Das Setup ist schon abgeschlossen."
+  },
+  "common": {
+    "empty": "Hier ist noch nichts",
+    "create": "Anlegen",
+    "save": "Speichern",
+    "delete": "Löschen",
+    "cancel": "Abbrechen",
+    "private": "Privat",
+    "household": "Haushalt",
+    "search": "Suche",
+    "logout": "Abmelden"
+  }
+}

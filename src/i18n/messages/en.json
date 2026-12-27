@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "title": "zplaner",
+    "description": "A household planner for agendas, notes, time, and vision."
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "agenda": "Agenda",
+    "notes": "Notes",
+    "calendar": "Calendar",
+    "vision": "Vision",
+    "search": "Search",
+    "settings": "Settings"
+  },
+  "landing": {
+    "kicker": "Household planner",
+    "title": "Your days, books, and boards in one glass shelf.",
+    "body": "zplaner keeps private notes beside shared household plans. Fork it, host it, and sign in with your own setup.",
+    "setup": "Start setup",
+    "login": "Sign in"
+  },
+  "auth": {
+    "setupTitle": "Create this household",
+    "setupBody": "The first account becomes a member of this instance.",
+    "loginTitle": "Sign in",
+    "email": "Email",
+    "password": "Password",
+    "name": "Name",
+    "household": "Household name",
+    "submitSetup": "Create household",
+    "submitLogin": "Sign in",
+    "inviteTitle": "Join household",
+    "inviteSubmit": "Create account",
+    "invalid": "Email or password is wrong.",
+    "closed": "Setup is already finished."
+  },
+  "common": {
+    "empty": "Nothing here yet",
+    "create": "Create",
+    "save": "Save",
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "private": "Private",
+    "household": "Household",
+    "search": "Search",
+    "logout": "Sign out"
+  }
+}

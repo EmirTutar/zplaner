@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+:root {
+  --background: #e7eef4;
+  --foreground: #16191d;
+  --accent: #0f6e62;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-manrope);
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-manrope), "Segoe UI", sans-serif;
+}
